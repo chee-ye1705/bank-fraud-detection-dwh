@@ -16,9 +16,9 @@ An enterprise-grade relational database architecture designed for real-time tran
    - Scalable transaction data mart with multi-period rollups (`customer_behavior_daily`, `weekly`, `monthly`).
 
 2. **Automated Fraud Detection Engine:**
-   - **Haversine Geospatial Velocity Check:** Custom MySQL function (`haversine_km`) calculating the spherical distance and travel velocity between successive card transactions to identify *impossible-travel fraud*.
+   - **Distance Check:** Stored procedure (`detect_transactions`) flagging a transaction when the merchant is more than 1,000 km from the customer's home ZIP code, measured with MySQL's `ST_Distance_Sphere`.
    - **Automated Risk Flagging & Blocking:** Stored procedures (`detect_transactions`, `auto_block_transactions`) that automatically flag high-risk anomalies and transition investigation statuses (`pending` $\rightarrow$ `under review` $\rightarrow$ `closed - fraud confirmed`).
-   - **Time-Feature Extraction:** Automated triggers extracting day-of-week, hour-of-day, and weekend spending indicators (`transaction_time_features`).
+   - **Time-Feature Extraction:** Stored procedure (`autoinsert_transaction_time_features`), called when a transaction is added through `add_transaction_with_check`, recording day of week, hour of day, night-time and weekend indicators in `transaction_time_features`.
 
 ---
 
